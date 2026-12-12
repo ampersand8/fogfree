@@ -1,0 +1,22 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+# Rust
+target/
+# Node / SvelteKit
+.svelte-kit/
+build/
+node_modules/
+dist/
+# Python
+__pycache__/
+.venv/
+# PocketBase
+pb_data/
+# Secrets
+.env
+appsettings.*.local.json
+.claude/settings.local.json

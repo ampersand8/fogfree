@@ -1,0 +1,12 @@
+{
+  // Long table rows and prose lines are fine in docs.
+  "MD013": false,
+  // Allow inline HTML comments in templates.
+  "MD033": false,
+  // Templates use placeholder headings that repeat across sections.
+  "MD024": { "siblings_only": true },
+  // The PR template starts with a level-2 heading.
+  "MD041": false,
+  // Table alignment is not worth enforcing.
+  "MD060": false
+}
