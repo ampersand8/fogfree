@@ -23,6 +23,12 @@ leaves a reviewable artifact in the repo:
 See [docs/sdlc.md](docs/sdlc.md) for the full workflow and
 [CLAUDE.md](CLAUDE.md) for the rules the AI assistant follows.
 
+## Configuration
+
+Secrets are passed as environment variables only; see
+[workers/README.md](workers/README.md) (`FOGFREE_PB_URL`, `FOGFREE_PB_EMAIL`,
+`FOGFREE_PB_PASSWORD`).
+
 ## Repository layout
 
 ```text
