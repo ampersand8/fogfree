@@ -18,6 +18,8 @@ use tokio::sync::Mutex;
 
 use crate::config::Config;
 
+pub mod ingest_webcams;
+
 /// Shared state handed to every job.
 #[derive(Debug)]
 pub struct Context {
@@ -41,16 +43,35 @@ pub struct JobSpec {
 /// All jobs known to the binary. Later plan steps add entries here.
 #[must_use]
 pub fn registry() -> Vec<JobSpec> {
-    vec![JobSpec {
-        name: "heartbeat",
-        schedule: "0 */5 * * * *",
-        run: heartbeat,
-    }]
+    vec![
+        JobSpec {
+            name: "heartbeat",
+            schedule: "0 */5 * * * *",
+            run: heartbeat,
+        },
+        JobSpec {
+            name: "ingest-webcams",
+            // MeteoSwiss cameras capture every 10 minutes; start 2 minutes
+            // later so the newest image has been uploaded.
+            schedule: "0 2-59/10 * * * *",
+            run: ingest_webcams_job,
+        },
+    ]
 }
 
 /// Records that the worker process is alive, so staleness is visible (AC-05).
 fn heartbeat(_ctx: Arc<Context>) -> JobFuture {
     Box::pin(async { Ok("alive".to_owned()) })
+}
+
+/// Ingests the latest MeteoSwiss webcam images (AC-06).
+fn ingest_webcams_job(ctx: Arc<Context>) -> JobFuture {
+    Box::pin(async move {
+        // `medium` is 2961x450 px, ~160 KB: enough for fog classification.
+        let source = fogfree_sources::meteoswiss::MeteoSwiss::new("medium");
+        let summary = ingest_webcams::ingest(&ctx.pb, &source).await?;
+        Ok(summary.to_string())
+    })
 }
 
 /// Outcome of one run, as stored in `job_runs.status`.
