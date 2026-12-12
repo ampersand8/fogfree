@@ -68,6 +68,6 @@ webcams and forecasts by hand.
 | Q4 | **Fog detection approach:** heuristics, a multimodal LLM (zero-shot), or a trained classifier? Suggest starting zero-shot to get labels quickly, then training a small model. | no | |
 | Q5 | **Forecast source:** MeteoSwiss ICON-CH1 GRIB2 directly (official, 1 km, harder to process) or Open-Meteo's MeteoSwiss API (JSON, easy, free for non-commercial)? | no | |
 | Q6 | Should we keep webcam images and classifications as a history (useful for training and evaluating a model, costs storage)? | no | |
-| Q7 | **Tech stack:** proposal is ASP.NET Core backend + background workers, Blazor or a TypeScript SPA with MapLibre/Leaflet for the map, hosted on Azure (Container Apps or App Service). Python only where needed (GRIB processing, ML training). OK? | no | |
+| Q7 | **Tech stack:** proposal is ASP.NET Core backend + background workers, Blazor or a TypeScript SPA with MapLibre/Leaflet for the map, hosted on Azure (Container Apps or App Service). Python only where needed (GRIB processing, ML training). OK? | no | Rust backend, SvelteKit frontend (Simon). See ADR-0002. |
 | Q8 | How should "now" and "forecast" be reconciled for the current hour, e.g. webcam observations override the forecast near cameras? | no | |
 | Q9 | Budget and hosting preferences (Azure, a VPS, static site + serverless)? | no | |

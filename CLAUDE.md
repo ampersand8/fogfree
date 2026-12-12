@@ -36,9 +36,14 @@ Follow `docs/sdlc.md`. In short:
 
 ## Tech stack
 
-Not decided yet; see the open ADRs. The owner is a senior C#/.NET engineer, so
-.NET is the default for backend work unless an ADR decides otherwise. Once code
-exists, this section will list the build, test and lint commands.
+Decided in [ADR-0002](docs/adr/0002-tech-stack.md): **Rust** backend
+(API + ingestion/processing workers) and **SvelteKit** (TypeScript) frontend.
+The owner is a senior C#/.NET engineer who is choosing Rust deliberately, so
+explain Rust-specific idioms (ownership, lifetimes, async runtimes, crate
+choices) briefly in PRs where they aren't obvious. Once code exists, this
+section will list the build, test and lint commands (expected: `cargo fmt`,
+`cargo clippy -- -D warnings`, `cargo test`; `pnpm lint`, `pnpm check`,
+`pnpm test`).
 
 ## Before asking for review
 

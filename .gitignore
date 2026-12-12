@@ -4,7 +4,11 @@ obj/
 *.user
 .vs/
 TestResults/
-# Node
+# Rust
+target/
+# Node / SvelteKit
+.svelte-kit/
+build/
 node_modules/
 dist/
 # Python

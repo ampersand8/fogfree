@@ -63,7 +63,7 @@ small artifact that a human reviews and approves before the next step starts.
 ## Traceability
 
 Every acceptance criterion has an id (e.g. `REQ-0001/AC-03`). Tests reference
-the ids they cover (e.g. a `[Trait("AC", "REQ-0001/AC-03")]` attribute), and PRs
+the ids they cover (in the test name or a comment, e.g. `// covers: REQ-0001/AC-03`), and PRs
 list them. This lets us answer "is this requirement done?" from the repo alone.
 
 ## Changing course

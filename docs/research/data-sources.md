@@ -22,9 +22,9 @@ estimate the **fog top height**, which can then be applied to a terrain model
 
 | Source | What it offers | Notes |
 |--------|----------------|-------|
-| [MeteoSwiss ICON-CH1-EPS](https://opendatadocs.meteoswiss.ch/e-forecast-data/e2-e3-numerical-weather-forecasting-model) | ~1 km grid, 33 h horizon, new run every 3 h, hourly output, 11 ensemble members, GRIB2 via [STAC API](https://data.geo.admin.ch/api/stac/v1/collections/ch.meteoschweiz.ogd-forecasting-icon-ch1) | Best resolution and the official source. GRIB2 on an icosahedral grid needs regridding (e.g. via `eccodes`, which is easiest from Python). Files only kept for 24 h. Need to check which low cloud / visibility / cloud base parameters are published. |
+| [MeteoSwiss ICON-CH1-EPS](https://opendatadocs.meteoswiss.ch/e-forecast-data/e2-e3-numerical-weather-forecasting-model) | ~1 km grid, 33 h horizon, new run every 3 h, hourly output, 11 ensemble members, GRIB2 via [STAC API](https://data.geo.admin.ch/api/stac/v1/collections/ch.meteoschweiz.ogd-forecasting-icon-ch1) | Best resolution and the official source. GRIB2 on an icosahedral grid needs regridding (e.g. `eccodes`, usable from Rust via bindings or as a preprocessing step). Files only kept for 24 h. Need to check which low cloud / visibility / cloud base parameters are published. |
 | MeteoSwiss ICON-CH2-EPS | ~2.1 km, 120 h horizon, every 6 h | Fallback / longer range. |
-| [Open-Meteo MeteoSwiss API](https://open-meteo.com/en/docs/meteoswiss-api) | JSON point and grid queries on top of the ICON-CH models | Much easier to consume from .NET (plain HTTP/JSON). Has `visibility`, `cloud_cover_low` etc. depending on model. Free for non-commercial use; check [terms](https://open-meteo.com/en/terms). Good for a prototype. |
+| [Open-Meteo MeteoSwiss API](https://open-meteo.com/en/docs/meteoswiss-api) | JSON point and grid queries on top of the ICON-CH models | Much easier to consume (plain HTTP/JSON). Has `visibility`, `cloud_cover_low` etc. depending on model. Free for non-commercial use; check [terms](https://open-meteo.com/en/terms). Good for a prototype. |
 | [MeteoSwiss local forecasts](https://data.geo.admin.ch/api/stac/v0.9/collections/ch.meteoschweiz.ogd-local-forecasting) | Point forecasts for locations | Possibly useful for a simple first version. |
 
 ## Fog detection approaches (webcams)
@@ -37,7 +37,7 @@ estimate the **fog top height**, which can then be applied to a terrain model
    Fast to try, costs money per image, needs evaluation against labels.
 3. **Trained classifier:** fine-tune a small CNN on labelled images (fog / no
    fog / above fog / night / unusable). Best long-term accuracy, needs a labelled
-   dataset; ML.NET or ONNX Runtime makes inference easy in .NET.
+   dataset; ONNX Runtime (`ort` crate) makes inference possible in Rust.
 
 Night, snow, rain on the lens and camera outages all look like "low visibility";
 the classifier needs an "unusable" class.
