@@ -1,0 +1,20 @@
+[package]
+name = "fogfree-cli"
+description = "The fogfree worker binary"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "fogfree"
+path = "src/main.rs"
+
+[dependencies]
+fogfree-core.workspace = true
+clap.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[lints]
+workspace = true

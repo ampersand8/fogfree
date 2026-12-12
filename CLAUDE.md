@@ -42,10 +42,18 @@ self-hosted with **PocketBase** as data store, auth and static file server
 ([ADR-0003](docs/adr/0003-self-hosting-with-pocketbase.md)).
 The owner is a senior C#/.NET engineer who is choosing Rust deliberately, so
 explain Rust-specific idioms (ownership, lifetimes, async runtimes, crate
-choices) briefly in PRs where they aren't obvious. Once code exists, this
-section will list the build, test and lint commands (expected: `cargo fmt`,
-`cargo clippy -- -D warnings`, `cargo test`; `pnpm lint`, `pnpm check`,
-`pnpm test`).
+choices) briefly in PRs where they aren't obvious.
+
+## Commands
+
+| Area | Command (run from the folder) |
+|------|-------------------------------|
+| Rust workers (`workers/`) | `cargo fmt --all`, `cargo clippy --all-targets -- -D warnings`, `cargo test` |
+| Web (`web/`) | `pnpm install`, `pnpm lint`, `pnpm check`, `pnpm test`, `pnpm build` (`pnpm format` to fix formatting) |
+| PocketBase (repo root) | `./pocketbase/dev.sh` (pinned version, serves `web/build`) |
+| Docs (repo root) | `npx markdownlint-cli2 "**/*.md"` |
+
+CI (`.github/workflows/ci.yml`, `docs.yml`) runs all of these on every PR.
 
 ## Before asking for review
 
