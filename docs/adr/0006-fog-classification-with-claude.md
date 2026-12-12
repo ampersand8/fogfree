@@ -1,6 +1,6 @@
 # ADR-0006: Classify webcam images with Claude Haiku via the Message Batches API
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-12
 - **Related:** REQ-0001 (Q4, AC-02, AC-06, AC-09)
 
