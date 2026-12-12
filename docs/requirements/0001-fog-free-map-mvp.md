@@ -1,6 +1,6 @@
 # REQ-0001: Fog-free map of Switzerland (MVP)
 
-- **Status:** Draft
+- **Status:** Approved (2026-12-12)
 - **Owner:** Simon
 - **Related:** [research/data-sources.md](../research/data-sources.md), ADR-0001
 
