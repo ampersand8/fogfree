@@ -82,7 +82,10 @@ jobs:
           FOGFREE_TEST_PB_URL: http://127.0.0.1:8090
           FOGFREE_TEST_PB_EMAIL: ci@example.invalid
           FOGFREE_TEST_PB_PASSWORD: ci-password-123
+          FOGFREE_PB_EMAIL: ci@example.invalid
+          FOGFREE_PB_PASSWORD: ci-password-123
         run: |
           cargo test --locked -p fogfree-pocketbase --test live -- --nocapture
+          cargo run --locked -q -- job heartbeat
       - if: failure()
         run: cat pb.log
