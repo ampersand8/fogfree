@@ -49,7 +49,7 @@ choices) briefly in PRs where they aren't obvious.
 | Area | Command (run from the folder) |
 |------|-------------------------------|
 | Rust workers (`workers/`) | `cargo fmt --all`, `cargo clippy --all-targets -- -D warnings`, `cargo test` |
-| Web (`web/`) | `pnpm install`, `pnpm lint`, `pnpm check`, `pnpm test`, `pnpm build` (`pnpm format` to fix formatting) |
+| Web (`web/`) | `pnpm install`, `pnpm lint`, `pnpm check`, `pnpm test`, `pnpm build` (`pnpm format` to fix formatting); `pnpm test:e2e` against a running PocketBase |
 | PocketBase (repo root) | `./pocketbase/dev.sh` (pinned version, serves `web/build`) |
 | Docs (repo root) | `npx markdownlint-cli2 "**/*.md"` |
 
