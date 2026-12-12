@@ -50,7 +50,7 @@ jobs:
           path: web/build
 
   pocketbase:
-    name: PocketBase smoke test
+    name: PocketBase schema and smoke test
     runs-on: ubuntu-latest
     needs: web
     steps:
@@ -68,5 +68,7 @@ jobs:
           done
           curl -fs http://127.0.0.1:8090/api/health
           curl -fs http://127.0.0.1:8090/ | grep -q fogfree
+      - name: Schema and access rule tests
+        run: ./pocketbase/tests/rules.sh
       - if: failure()
         run: cat pb.log
