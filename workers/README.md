@@ -9,6 +9,13 @@ fogfree job heartbeat   # run one job once (debugging)
 fogfree run             # run the in-process scheduler until SIGTERM / Ctrl-C
 ```
 
+## Jobs
+
+| Job | Schedule | What it does |
+|-----|----------|--------------|
+| `heartbeat` | every 5 min | records that the worker is alive |
+| `ingest-webcams` | every 10 min (at :02, :12, ...) | syncs MeteoSwiss cameras into `cameras` and stores each new image in `observations`; captures already stored are not downloaded again |
+
 ## Configuration (environment variables)
 
 | Variable | Required | Meaning |
@@ -24,6 +31,7 @@ fogfree run             # run the in-process scheduler until SIGTERM / Ctrl-C
 |-------|---------|
 | `crates/core` | domain types (`FogClass`, ...) |
 | `crates/pocketbase` | typed PocketBase REST client |
+| `crates/sources` | webcam sources (`WebcamSource`, MeteoSwiss/Roundshot) |
 | `crates/cli` | the `fogfree` binary: config, job registry, runner, scheduler |
 
 ## Tests

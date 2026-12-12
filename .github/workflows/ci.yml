@@ -87,5 +87,25 @@ jobs:
         run: |
           cargo test --locked -p fogfree-pocketbase --test live -- --nocapture
           cargo run --locked -q -- job heartbeat
+      # Talks to the real MeteoSwiss and Roundshot servers (REQ-0001/AC-06).
+      - name: Ingest webcams twice against the real sources
+        working-directory: workers
+        env:
+          FOGFREE_PB_EMAIL: ci@example.invalid
+          FOGFREE_PB_PASSWORD: ci-password-123
+        run: |
+          pb=http://127.0.0.1:8090
+          token="$(curl -fs -X POST "$pb/api/collections/_superusers/auth-with-password" -H 'Content-Type: application/json' \
+            -d '{"identity":"ci@example.invalid","password":"ci-password-123"}' | jq -r .token)"
+          count() { curl -fs -H "Authorization: $token" "$pb/api/collections/$1/records?perPage=1" | jq .totalItems; }
+          cargo run --locked -q -- job ingest-webcams
+          cameras="$(count cameras)"; first="$(count observations)"
+          echo "cameras=$cameras observations=$first"
+          [[ "$cameras" -ge 20 && "$first" -ge 10 ]]
+          cargo run --locked -q -- job ingest-webcams
+          second="$(count observations)"
+          echo "observations after second run=$second"
+          # Unchanged images are skipped; only a capture taken in between may be new.
+          (( second - first < first / 2 ))
       - if: failure()
         run: cat pb.log
