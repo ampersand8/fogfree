@@ -70,6 +70,23 @@ jobs:
           curl -fs http://127.0.0.1:8090/ | grep -q fogfree
       - name: Schema and access rule tests
         run: ./pocketbase/tests/rules.sh
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: web/package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - name: End-to-end tests (Playwright)
+        working-directory: web
+        env:
+          FOGFREE_PB_EMAIL: ci@example.invalid
+          FOGFREE_PB_PASSWORD: ci-password-123
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm exec playwright install --with-deps chromium
+          pnpm test:e2e --trace off
       - name: Install Rust toolchain
         working-directory: workers
         run: rustup show active-toolchain || rustup toolchain install
