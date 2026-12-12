@@ -37,7 +37,9 @@ Follow `docs/sdlc.md`. In short:
 ## Tech stack
 
 Decided in [ADR-0002](docs/adr/0002-tech-stack.md): **Rust** backend
-(API + ingestion/processing workers) and **SvelteKit** (TypeScript) frontend.
+(ingestion/processing workers) and **SvelteKit** (TypeScript) frontend,
+self-hosted with **PocketBase** as data store, auth and static file server
+([ADR-0003](docs/adr/0003-self-hosting-with-pocketbase.md)).
 The owner is a senior C#/.NET engineer who is choosing Rust deliberately, so
 explain Rust-specific idioms (ownership, lifetimes, async runtimes, crate
 choices) briefly in PRs where they aren't obvious. Once code exists, this

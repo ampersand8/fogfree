@@ -42,7 +42,8 @@ webcams and forecasts by hand.
 
 ## Non-functional requirements
 
-- **Cost:** hosting and data should stay within a hobby budget (target: < CHF 20 / month; to confirm).
+- **Hosting:** self-hosted on the owner's server with PocketBase (ADR-0003);
+  no paid cloud services required for the MVP.
 - **Audience:** personal use by the owner at first (Q1). No public launch in the
   MVP, so it can sit behind simple auth or an unlisted URL.
 - **Licensing:** only use webcam and forecast data whose terms allow automated
@@ -75,4 +76,5 @@ webcams and forecasts by hand.
 | Q6 | Should we keep webcam images and classifications as a history (useful for training and evaluating a model, costs storage)? | no | |
 | Q7 | **Tech stack:** proposal is ASP.NET Core backend + background workers, Blazor or a TypeScript SPA with MapLibre/Leaflet for the map, hosted on Azure (Container Apps or App Service). Python only where needed (GRIB processing, ML training). OK? | no | Rust backend, SvelteKit frontend (Simon). See ADR-0002. |
 | Q8 | How should "now" and "forecast" be reconciled for the current hour, e.g. webcam observations override the forecast near cameras? | no | |
-| Q9 | Budget and hosting preferences (Azure, a VPS, static site + serverless)? | no | |
+| Q9 | Budget and hosting preferences (Azure, a VPS, static site + serverless)? | no | Own server with PocketBase (Simon). See ADR-0003. |
+| Q13 | With PocketBase as the API, do we still need custom Rust HTTP endpoints (e.g. for map tiles or raster layers), or do Rust workers only write to PocketBase? Suggest workers only, until a concrete need appears. | no | |

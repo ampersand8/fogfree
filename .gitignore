@@ -14,6 +14,8 @@ dist/
 # Python
 __pycache__/
 .venv/
+# PocketBase
+pb_data/
 # Secrets
 .env
 appsettings.*.local.json

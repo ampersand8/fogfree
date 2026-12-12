@@ -2,7 +2,8 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-12
-- **Related:** REQ-0001 (Q7)
+- **Related:** REQ-0001 (Q7), ADR-0003 (hosting: PocketBase narrows the Rust
+  backend mainly to ingestion/processing workers)
 
 ## Context
 
