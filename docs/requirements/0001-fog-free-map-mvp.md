@@ -26,7 +26,7 @@ webcams and forecasts by hand.
 - **US-4:** As a user, I want to know how fresh and how certain the information
   is, so I don't trust stale or guessed data.
 
-## Acceptance criteria (draft)
+## Acceptance criteria
 
 | Id | Criterion |
 |----|-----------|
