@@ -23,10 +23,13 @@ daylight), classification (batched), fog-top estimation, forecast ingestion
 
 ## Decision
 
-**Option 2.** A single `fogfree` binary with subcommands (`ingest-webcams`,
-`classify`, `estimate-fogtop`, `ingest-forecast`, `render-layers`, ...), each
-idempotent and driven by state in PocketBase, scheduled by systemd timers on the
-server. Jobs can be run by hand for debugging.
+**Option 1** (chosen by Simon). A single long-running `fogfree` binary
+(`fogfree run`) schedules its jobs in-process with `tokio-cron-scheduler`:
+`ingest-webcams`, `classify`, `estimate-fogtop`, `ingest-forecast`,
+`render-layers`, ... Each job is idempotent and driven by state in PocketBase.
+The same jobs are also exposed as subcommands (`fogfree job <name>`) so they can
+be run once by hand for debugging. The process runs as one systemd service with
+`Restart=on-failure`.
 
 Repository layout (monorepo):
 
@@ -41,15 +44,19 @@ workers/                 Cargo workspace
   crates/cli/            the `fogfree` binary
 web/                     SvelteKit app (ADR-0010)
 pocketbase/              pb_migrations, hooks, deployment notes
-deploy/                  systemd units and timers
+deploy/                  systemd service unit
 ```
 
-Baseline crates: `tokio`, `reqwest` (rustls), `serde`, `clap`, `tracing`,
+Baseline crates: `tokio`, `tokio-cron-scheduler`, `reqwest` (rustls), `serde`, `clap`, `tracing`,
 `anyhow`/`thiserror`. HTTP mocking in tests with `wiremock`.
 
 ## Consequences
 
-- No long-running Rust daemon to monitor; systemd shows each job's last run.
+- One process to deploy and monitor; schedules live in code/config, not in
+  systemd. Each job logs start, end and duration via `tracing`, and records its
+  last successful run in PocketBase so staleness is visible (AC-05).
+- A panic in one job must not take down the others: each job runs in its own
+  task and errors are logged, not propagated.
 - Jobs must be idempotent and pick up work from PocketBase state (e.g.
   "observations without classification"), which also makes retries safe.
 - CI builds and tests the workspace (`cargo fmt --check`, `clippy -D warnings`,
