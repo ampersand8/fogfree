@@ -1,6 +1,6 @@
 # ADR-0008: Regional fog-top estimation and map layers
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-12
 - **Related:** REQ-0001 (AC-01, AC-07, AC-08, Q3, Q8, Q10)
 

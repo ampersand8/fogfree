@@ -1,6 +1,6 @@
 # ADR-0005: Pluggable webcam sources
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-12
 - **Related:** REQ-0001 (Q2, Q11), ADR-0004
 

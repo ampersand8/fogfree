@@ -1,6 +1,6 @@
 # ADR-0004: Rust worker architecture and repository layout
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-12
 - **Related:** REQ-0001, ADR-0002, ADR-0003 (Q13: workers only)
 

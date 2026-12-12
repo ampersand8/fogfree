@@ -1,6 +1,6 @@
 # ADR-0010: SvelteKit frontend with MapLibre GL and swisstopo base map
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-12
 - **Related:** REQ-0001 (AC-01, AC-03, AC-04, AC-05), ADR-0002, ADR-0003
 

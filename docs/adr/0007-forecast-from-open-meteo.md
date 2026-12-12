@@ -1,6 +1,6 @@
 # ADR-0007: Forecast from Open-Meteo's MeteoSwiss API
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-12
 - **Related:** REQ-0001 (Q5, AC-04)
 

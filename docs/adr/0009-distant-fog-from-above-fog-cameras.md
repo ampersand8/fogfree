@@ -1,6 +1,6 @@
 # ADR-0009: Map distant fog from above-fog cameras
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-12
 - **Related:** REQ-0001 (US-5, AC-09, Q12)
 
