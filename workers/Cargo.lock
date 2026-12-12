@@ -479,6 +479,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "fogfree-sources"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "chrono",
+ "fogfree-core",
+ "regex",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "tokio",
+ "wiremock",
+]
+
+[[package]]
 name = "form_urlencoded"
 version = "1.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
