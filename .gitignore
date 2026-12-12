@@ -15,8 +15,9 @@ dist/
 __pycache__/
 .venv/
 # PocketBase
-pb_data/
+pocketbase/pb_data/
 # Secrets
 .env
 appsettings.*.local.json
 .claude/settings.local.json
+pocketbase/bin/

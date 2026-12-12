@@ -4,8 +4,7 @@ A web app that shows a map of Switzerland with the places that are **free of fog
 right now and over the next 24 hours**. Current conditions come from public
 webcams, and the outlook comes from MeteoSwiss numerical weather forecasts.
 
-> Status: **Phase 0, inception.** No application code yet. We are agreeing on
-> requirements and the development process first.
+> Status: **Implementing PLAN-0001** (see `docs/plans/`).
 
 ## How this project is built
 
@@ -33,6 +32,9 @@ docs/
   adr/               architecture decisions (why we built it this way)
   plans/             implementation plans derived from requirements + ADRs
   research/          notes on data sources and prior art
+workers/             Rust workers (Cargo workspace)
+web/                 SvelteKit frontend
+pocketbase/          pinned PocketBase, migrations, dev script
 .claude/commands/    slash commands for each SDLC phase
 .github/             issue/PR templates and CI
 ```
