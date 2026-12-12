@@ -1,0 +1,20 @@
+name: Plan step
+description: One step of an approved implementation plan (one PR).
+labels: ["phase:implement"]
+body:
+  - type: input
+    id: plan
+    attributes:
+      label: Plan and step
+      placeholder: PLAN-0001 step 3
+    validations:
+      required: true
+  - type: input
+    id: criteria
+    attributes:
+      label: Acceptance criteria covered
+      placeholder: REQ-0001/AC-02, REQ-0001/AC-03
+  - type: textarea
+    id: details
+    attributes:
+      label: Notes

@@ -1,0 +1,66 @@
+# REQ-0001: Fog-free map of Switzerland (MVP)
+
+- **Status:** Draft
+- **Owner:** Simon
+- **Related:** [research/data-sources.md](../research/data-sources.md), ADR-0001
+
+## Problem
+
+In autumn and winter the Swiss Mittelland is often under a layer of fog / low
+stratus (Hochnebel) while higher places are sunny. Finding out *where* it is
+sunny right now and *where it will be* in the next hours means checking many
+webcams and forecasts by hand.
+
+## User stories
+
+- **US-1:** As someone looking for sun, I want to see on a map which areas of
+  Switzerland are fog-free right now, so I can decide where to go.
+- **US-2:** As someone planning a trip, I want to see which areas are expected
+  to be fog-free over the next 24 hours, so I can plan for later today or
+  tomorrow.
+- **US-3:** As a user, I want to see the webcam images behind the "now" view, so
+  I can check the result myself.
+- **US-4:** As a user, I want to know how fresh and how certain the information
+  is, so I don't trust stale or guessed data.
+
+## Acceptance criteria (draft)
+
+| Id | Criterion |
+|----|-----------|
+| AC-01 | Given the app is open, when the map loads, then Switzerland is shown with areas marked as *fog-free*, *foggy* or *unknown* for the current time. |
+| AC-02 | Given current webcam data, when a webcam image is processed, then the camera is classified as *clear*, *in fog*, *above fog* or *unusable* (night, outage, precipitation). |
+| AC-03 | Given a camera marker on the map, when I select it, then I see the latest image, its timestamp and its classification. |
+| AC-04 | Given the forecast data, when I move a time slider from now to +24 h in hourly steps, then the map shows the expected fog-free areas for that hour. |
+| AC-05 | Given any displayed state, then the map shows the data time ("as of HH:MM") and marks data older than a threshold (e.g. 30 min for webcams) as stale. |
+| AC-06 | Given webcam ingestion runs on a schedule, then the "now" layer is refreshed at least every 15 minutes during daylight. |
+
+## Non-functional requirements
+
+- **Cost:** hosting and data should stay within a hobby budget (target: < CHF 20 / month; to confirm).
+- **Licensing:** only use webcam and forecast data whose terms allow automated
+  processing and display; show attribution.
+- **Performance:** map is interactive within 2 s on a phone over 4G.
+- **Privacy:** no user accounts in the MVP; webcam images are not stored longer
+  than needed (to confirm, see Q6).
+- **Mobile first:** usable on a phone in landscape and portrait.
+
+## Out of scope (MVP)
+
+- Notifications / alerts ("tell me when Rigi is above the fog").
+- Forecasts beyond 24 h.
+- Countries other than Switzerland.
+- User accounts and favourites.
+
+## Open questions
+
+| # | Question | Blocking? | Answer |
+|---|----------|-----------|--------|
+| Q1 | **Who is it for?** Just you, or public? This drives licensing, hosting and how polished it needs to be. | yes | |
+| Q2 | **Webcam sources:** start with the ~35 MeteoSwiss cameras (official, few), Windy Webcams API (many, free tier limits), or both? | yes | |
+| Q3 | **"Now" map semantics:** show only camera points with their status, or estimate a fog-top height from cams at different altitudes and colour the terrain (DEM) above it as fog-free? The second is much more useful but is a modelling task. | yes | |
+| Q4 | **Fog detection approach:** heuristics, a multimodal LLM (zero-shot), or a trained classifier? Suggest starting zero-shot to get labels quickly, then training a small model. | no | |
+| Q5 | **Forecast source:** MeteoSwiss ICON-CH1 GRIB2 directly (official, 1 km, harder to process) or Open-Meteo's MeteoSwiss API (JSON, easy, free for non-commercial)? | no | |
+| Q6 | Should we keep webcam images and classifications as a history (useful for training and evaluating a model, costs storage)? | no | |
+| Q7 | **Tech stack:** proposal is ASP.NET Core backend + background workers, Blazor or a TypeScript SPA with MapLibre/Leaflet for the map, hosted on Azure (Container Apps or App Service). Python only where needed (GRIB processing, ML training). OK? | no | |
+| Q8 | How should "now" and "forecast" be reconciled for the current hour, e.g. webcam observations override the forecast near cameras? | no | |
+| Q9 | Budget and hosting preferences (Azure, a VPS, static site + serverless)? | no | |
