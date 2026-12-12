@@ -1,0 +1,9 @@
+[Unit]
+Description=fogfree backup of PocketBase data
+
+[Service]
+Type=oneshot
+User=fogfree
+Group=fogfree
+EnvironmentFile=/etc/fogfree/fogfree.env
+ExecStart=/opt/fogfree/backup.sh
