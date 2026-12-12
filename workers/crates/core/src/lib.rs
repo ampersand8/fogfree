@@ -1,5 +1,7 @@
 //! Domain types shared by the fogfree workers.
 
+pub mod geo;
+
 use serde::{Deserialize, Serialize};
 
 /// Classification of a single webcam image (REQ-0001/AC-02).

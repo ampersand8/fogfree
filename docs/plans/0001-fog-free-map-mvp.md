@@ -11,8 +11,8 @@ map, deployed on Simon's server, before adding intelligence. Then thicken in
 milestones that each leave something usable. Every step is one PR
 (< ~400 changed lines), has tests, and names the acceptance criteria it covers.
 A step that touches no AC is groundwork for the ones listed under "Enables".
-Step 3 was split into 3a and 3b during implementation to keep PRs under the
-size limit.
+Steps 3 and 4 were split into a/b parts during implementation to keep PRs
+under the size limit.
 
 ## Milestones
 
@@ -32,7 +32,8 @@ size limit.
 | 2 | **PocketBase schema** as migrations: `cameras`, `observations` (image file, captured_at, class, confidence, sectors), `regions`, `fogtop_estimates`, `forecast_grids` (one JSON file per run and hour), `layers`, `job_runs`. Single-user auth rules. | Enables AC-01…09 | Migration applies on a fresh PocketBase in CI; rule tests via REST | #5 |
 | 3a | **Rust PocketBase client.** Typed client (superuser auth, list, create, create with file, update), PocketBase datetime handling. | Enables AC-06 | Tests against a mocked PocketBase (`wiremock`) and a real one in CI | #6 |
 | 3b | **Scheduler and job runner.** `fogfree run` with `tokio-cron-scheduler`, `fogfree job <name>`, job isolation and `job_runs` recording, config from env. | AC-06 (scheduling) | Runner tests against a mocked PocketBase; `fogfree job heartbeat` against a real one in CI | #6 |
-| 4 | **MeteoSwiss webcam source + `ingest-webcams`.** `WebcamSource` trait, MeteoSwiss implementation (camera list + latest image), store observations with images. Skip unchanged frames. | AC-06, enables AC-02/03 | Contract tests on recorded responses (`wiremock`); job test against PocketBase | #7 |
+| 4a | **MeteoSwiss webcam source.** `WebcamSource` trait (list cameras, resolve latest capture without downloading, download), MeteoSwiss station list (LV95 → WGS84), Roundshot redirect handling. | Enables AC-02/03/06 | Recorded station list fixture; Roundshot mocked with `wiremock` | #7 |
+| 4b | **`ingest-webcams` job.** Upsert cameras, store new images as observations (skip captures already stored), add `image_url`/`page_url` to `cameras`. | AC-06 | Job tests against a mocked PocketBase and source; live run in CI against PocketBase | #7 |
 | 5 | **Map with camera markers.** Login, MapLibre + swisstopo base map with attribution, markers from `cameras`, popup with latest image, time and class (empty for now), realtime updates. | AC-03, AC-05 (timestamps) | Vitest for data mapping; one Playwright test with seeded PocketBase | #8 |
 | 6 | **Deploy to Simon's server.** systemd unit for `fogfree run`, PocketBase serving the static build, env/secret handling, backup of `pb_data`, `docs/deploy.md`. | Enables all | Manual smoke test checklist in the PR; Simon runs it | #9 |
 | 7 | **Classifier (Claude Haiku 5.5, Batch API).** Downscale image, submit batch with structured output schema, collect results by `custom_id`, write class/confidence/sectors. Night detection by sun elevation to skip obvious `unusable`. | AC-02 | Unit tests with recorded API responses; schema validation tests | #10 |

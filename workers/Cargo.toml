@@ -11,11 +11,14 @@ publish = false
 [workspace.dependencies]
 fogfree-core = { path = "crates/core" }
 fogfree-pocketbase = { path = "crates/pocketbase" }
+fogfree-sources = { path = "crates/sources" }
 anyhow = "1"
 chrono = { version = "0.4", default-features = false, features = ["clock", "serde", "std"] }
 clap = { version = "4", features = ["derive"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+regex = "1"
+sha2 = "0.11"
 thiserror = "2"
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "sync", "time"] }
 tokio-cron-scheduler = "0.15"
