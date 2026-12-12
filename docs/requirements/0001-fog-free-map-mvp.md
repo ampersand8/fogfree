@@ -27,18 +27,23 @@ webcams and forecasts by hand.
 
 | Id | Criterion |
 |----|-----------|
-| AC-01 | Given the app is open, when the map loads, then Switzerland is shown with areas marked as *fog-free*, *foggy* or *unknown* for the current time. |
+| AC-01 | Given the app is open, when the map loads, then Switzerland is shown with terrain shaded as *fog-free*, *foggy* or *unknown* for the current time, derived from the estimated fog-top height (AC-07) and a terrain model. |
 | AC-02 | Given current webcam data, when a webcam image is processed, then the camera is classified as *clear*, *in fog*, *above fog* or *unusable* (night, outage, precipitation). |
 | AC-03 | Given a camera marker on the map, when I select it, then I see the latest image, its timestamp and its classification. |
 | AC-04 | Given the forecast data, when I move a time slider from now to +24 h in hourly steps, then the map shows the expected fog-free areas for that hour. |
 | AC-05 | Given any displayed state, then the map shows the data time ("as of HH:MM") and marks data older than a threshold (e.g. 30 min for webcams) as stale. |
 | AC-06 | Given webcam ingestion runs on a schedule, then the "now" layer is refreshed at least every 15 minutes during daylight. |
+| AC-07 | Given classified webcams at different altitudes in a region, when at least one is *in fog* and one is *above fog*, then the system estimates the fog-top height for that region as a range between the highest foggy and the lowest above-fog camera, and shows it on the map (e.g. "fog top ≈ 800–950 m"). |
+| AC-08 | Given a region with too few usable cameras to bracket the fog top, then that region is shown as *unknown* rather than guessed. |
 
 ## Non-functional requirements
 
 - **Cost:** hosting and data should stay within a hobby budget (target: < CHF 20 / month; to confirm).
+- **Audience:** personal use by the owner at first (Q1). No public launch in the
+  MVP, so it can sit behind simple auth or an unlisted URL.
 - **Licensing:** only use webcam and forecast data whose terms allow automated
-  processing and display; show attribution.
+  processing for personal use; show attribution. Re-check terms before any
+  public launch.
 - **Performance:** map is interactive within 2 s on a phone over 4G.
 - **Privacy:** no user accounts in the MVP; webcam images are not stored longer
   than needed (to confirm, see Q6).
@@ -55,9 +60,11 @@ webcams and forecasts by hand.
 
 | # | Question | Blocking? | Answer |
 |---|----------|-----------|--------|
-| Q1 | **Who is it for?** Just you, or public? This drives licensing, hosting and how polished it needs to be. | yes | |
-| Q2 | **Webcam sources:** start with the ~35 MeteoSwiss cameras (official, few), Windy Webcams API (many, free tier limits), or both? | yes | |
-| Q3 | **"Now" map semantics:** show only camera points with their status, or estimate a fog-top height from cams at different altitudes and colour the terrain (DEM) above it as fog-free? The second is much more useful but is a modelling task. | yes | |
+| Q1 | **Who is it for?** Just you, or public? This drives licensing, hosting and how polished it needs to be. | yes | Just for Simon at first. |
+| Q2 | **Webcam sources:** start with the ~35 MeteoSwiss cameras (official, few), Windy Webcams API (many, free tier limits), or both? | yes | All webcams we can find. Design must support multiple pluggable sources (MeteoSwiss, Windy, others whose terms allow it). |
+| Q3 | **"Now" map semantics:** show only camera points with their status, or estimate a fog-top height from cams at different altitudes and colour the terrain (DEM) above it as fog-free? The second is much more useful but is a modelling task. | yes | Estimate fog-top height and shade terrain (AC-01, AC-07, AC-08). |
+| Q10 | Fog-top estimation granularity: one height for the whole Mittelland, or per region (e.g. western/central/eastern Mittelland, Alpine valleys)? Suggest per region, starting with a handful of hand-drawn regions. | no | |
+| Q11 | Each webcam needs a known camera altitude and, ideally, the altitude of what it looks at. Where sources lack it, may we derive altitude from coordinates + DEM and curate the rest by hand? | no | |
 | Q4 | **Fog detection approach:** heuristics, a multimodal LLM (zero-shot), or a trained classifier? Suggest starting zero-shot to get labels quickly, then training a small model. | no | |
 | Q5 | **Forecast source:** MeteoSwiss ICON-CH1 GRIB2 directly (official, 1 km, harder to process) or Open-Meteo's MeteoSwiss API (JSON, easy, free for non-commercial)? | no | |
 | Q6 | Should we keep webcam images and classifications as a history (useful for training and evaluating a model, costs storage)? | no | |
