@@ -1,0 +1,19 @@
+[Unit]
+Description=fogfree workers (scheduled ingestion and processing jobs)
+After=fogfree-pocketbase.service
+Requires=fogfree-pocketbase.service
+
+[Service]
+User=fogfree
+Group=fogfree
+EnvironmentFile=/etc/fogfree/fogfree.env
+ExecStart=/opt/fogfree/bin/fogfree run
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

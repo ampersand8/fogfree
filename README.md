@@ -29,6 +29,11 @@ Secrets are passed as environment variables only; see
 [workers/README.md](workers/README.md) (`FOGFREE_PB_URL`, `FOGFREE_PB_EMAIL`,
 `FOGFREE_PB_PASSWORD`).
 
+## Deployment
+
+See [docs/deploy.md](docs/deploy.md): systemd units, install script and
+backups in `deploy/`.
+
 ## Repository layout
 
 ```text
@@ -41,6 +46,7 @@ docs/
 workers/             Rust workers (Cargo workspace)
 web/                 SvelteKit frontend
 pocketbase/          pinned PocketBase, migrations, dev script
+deploy/              build/install/backup scripts and systemd units
 .claude/commands/    slash commands for each SDLC phase
 .github/             issue/PR templates and CI
 ```

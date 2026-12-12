@@ -1,9 +1,3 @@
-# .NET
-bin/
-obj/
-*.user
-.vs/
-TestResults/
 # Rust
 target/
 # Node / SvelteKit
@@ -11,13 +5,10 @@ target/
 build/
 node_modules/
 dist/
-# Python
-__pycache__/
-.venv/
 # PocketBase
 pocketbase/pb_data/
 # Secrets
 .env
-appsettings.*.local.json
+deploy/fogfree.env
 .claude/settings.local.json
 pocketbase/bin/

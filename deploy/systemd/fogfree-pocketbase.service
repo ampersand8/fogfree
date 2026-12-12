@@ -1,0 +1,24 @@
+[Unit]
+Description=fogfree PocketBase (data, auth, web app)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=fogfree
+Group=fogfree
+# Listens on localhost only; a reverse proxy terminates TLS (see docs/deploy.md).
+ExecStart=/opt/fogfree/bin/pocketbase serve --http 127.0.0.1:8090 \
+  --dir /var/lib/fogfree/pb_data \
+  --migrationsDir /opt/fogfree/pb_migrations \
+  --publicDir /opt/fogfree/pb_public
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=4096
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/fogfree
+
+[Install]
+WantedBy=multi-user.target
